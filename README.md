@@ -38,39 +38,60 @@
 
 ## 📰 News
 
-- **2026-06-28:** Release ReasonCLIP Datasets, Benchmark and Models.
-- **2026-06-18:** ReasonCLIP-58M was accepted to ECCV 2026.
+- **2026-12-18:** The project page has moved to [risys-lab.github.io/ReasonCLIP](https://risys-lab.github.io/ReasonCLIP/).
+- **2026-06-28:** The ReasonCLIP [models](#-models), [datasets and benchmark](#-data) are on Hugging Face, and the paper is on [arXiv](https://arxiv.org/abs/2606.26794).
+- **2026-06-18:** ReasonCLIP-58M is accepted to ECCV 2026.
 
 ## 🔍 Overview
 
-ReasonCLIP is a CLIP-style training framework for improving visual representation learning with reasoning-aware supervision. This repository currently contains staged training recipes, evaluation pipelines, and integration examples for downstream multimodal experiments.
+ReasonCLIP teaches CLIP and SigLIP to reason about images, not only describe them. It continues their pretraining on **58M reasoning captions** grounded in the image. The architecture does not change, so every checkpoint is a drop-in replacement for the original encoder.
 
 <p align="center">
   <img src="doc/method.png" alt="ReasonCLIP training framework" width="100%">
 </p>
 
+### Start Here
+
+| I want to… | Go to |
+| --- | --- |
+| Try a released model | [Quick inference](#quick-inference) |
+| Choose a checkpoint | [Models](#-models) · [Full model list](doc/model_card.md) |
+| Download the data | [Data](#-data) |
+| Evaluate a model | [Evaluation guide](doc/evaluation.md) |
+| Train a model | [Training guide](doc/training.md) |
+
 ## 🧠 Models
 
-All released checkpoints are in the [ReasonCLIP model collection](https://huggingface.co/collections/RISys-Lab/reasonclip-models). See the [model card](doc/model_card.md) for details.
+Recommended checkpoint for each backbone:
+
+| Backbone | Checkpoint |
+| --- | --- |
+| CLIP ViT-B/32 | [ReasonCLIP-B32-S1](https://huggingface.co/RISys-Lab/ReasonCLIP-B32-S1) |
+| CLIP ViT-L/14, 224px | [ReasonCLIP-L14-224-S1](https://huggingface.co/RISys-Lab/ReasonCLIP-L14-224-S1) |
+| CLIP ViT-L/14, 336px | [ReasonCLIP-L14-336-S1](https://huggingface.co/RISys-Lab/ReasonCLIP-L14-336-S1) |
+| SigLIP So400M | [ReasonSigLIP-So14-384-S2](https://huggingface.co/RISys-Lab/ReasonSigLIP-So14-384-S2) |
+| SigLIP2 So400M | [ReasonSigLIP2-So14-384-S2](https://huggingface.co/RISys-Lab/ReasonSigLIP2-So14-384-S2) |
+| SigLIP2 Giant | [ReasonSigLIP2-go16-384-S2](https://huggingface.co/RISys-Lab/ReasonSigLIP2-go16-384-S2) |
+
+See the [model card](doc/model_card.md) for all 25 checkpoints and their results.
 
 ## 📂 Data
 
-| Dataset | Used for | Link |
-| :--- | :--- | :--- |
-| **CLIPReasonLite-42M** | Stage 1 training | [🤗 Link](https://huggingface.co/datasets/RISys-Lab/CLIPReasonLite-42M) |
-| **CLIPReasonPro-16M** | Stage 2 training | [🤗 Link](https://huggingface.co/datasets/RISys-Lab/CLIPReasonPro-16M) |
-| **CC12M-Refined** | Direct training with descriptive supervision | [🤗 Link](https://huggingface.co/datasets/RISys-Lab/CC12M-Refined) |
-| **RCLIP-Bench** | Commonsense reasoning and retrieval evaluation | [🤗 Link](https://huggingface.co/datasets/RISys-Lab/RCLIP-Bench) |
+| Dataset | Used for |
+| --- | --- |
+| [ReasonCLIPLite-42M](https://huggingface.co/datasets/RISys-Lab/ReasonCLIPLite-42M) | Stage 1 training |
+| [ReasonCLIPPro-16M](https://huggingface.co/datasets/RISys-Lab/ReasonCLIPPro-16M) | Stage 2 training |
+| [CC12M-Refined](https://huggingface.co/datasets/RISys-Lab/CC12M-Refined) | Baseline training on descriptive captions |
+| [RCLIP-Bench](https://huggingface.co/datasets/RISys-Lab/RCLIP-Bench) | Commonsense reasoning and retrieval evaluation |
 
-See the [dataset card](doc/dataset_card.md) for details.
+The training datasets contain captions only. Download the CC12M images from [pixparse/cc12m-wds](https://huggingface.co/datasets/pixparse/cc12m-wds).
 
 ## 🚀 Getting Started
 
 ### Quick Inference
 
-ReasonCLIP **does not modify any model architecture**. For inference/loading, please use the **official Hugging Face `transformers` code path**. You only need to replace the model ID with a ReasonCLIP checkpoint.
+ReasonCLIP loads with the standard `transformers` code. Only the model ID changes:
 
-- Inference with ReasonCLIP or ReasonSigLIP
 ```python
 from PIL import Image
 import requests
@@ -90,179 +111,19 @@ logits_per_image = outputs.logits_per_image
 probs = logits_per_image.softmax(dim=1)
 ```
 
-### Quick Evaluation
-
-Evaluate one checkpoint with the standard benchmark suite:
-
-```bash
-bash scripts/eval_single.sh RISys-Lab/ReasonCLIP-B32-S1
-```
-
-To reproduce the full released-model table, run the full sweep:
-
-```bash
-bash scripts/eval_all.sh
-```
-
 ## 🔧 Training
 
-### Environment Preparation
-> [!NOTE]
-> We do not distribute CC12M images. To reproduce training, download the images from [`pixparse/cc12m-wds`](https://huggingface.co/datasets/pixparse/cc12m-wds) separately.
-
-### Stage 1
-<details>
-<summary>Click to expand data download code</summary>
-
-```python
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="RISys-Lab/CLIPReasonLite-42M",
-    repo_type="dataset",
-    local_dir="path/to/s1",
-    allow_patterns="*.parquet",
-)
-```
-
-</details>
-
-```bash
-bash scripts/train_s1.sh
-```
-
-### Stage 2
-<details>
-<summary>Click to expand data download code</summary>
-
-```python
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="RISys-Lab/CLIPReasonPro-16M",
-    repo_type="dataset",
-    local_dir="path/to/s2",
-    allow_patterns="*.parquet",
-)
-```
-
-</details>
-
-```bash
-bash scripts/train_s2.sh
-```
-
-### Direct Training (S0-Rea & S0-Des)
-<details>
-<summary>Click to expand data download code</summary>
-
-```python
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="RISys-Lab/CC12M-Refined",
-    repo_type="dataset",
-    local_dir="path/to/s0-des",
-    allow_patterns="*.parquet",
-)
-```
-
-</details>
-Descriptive supervision:
-
-```bash
-bash scripts/train_des_direct.sh
-```
-<details>
-<summary>Click to expand data download code</summary>
-
-```python
-from huggingface_hub import snapshot_download
-
-snapshot_download(
-    repo_id="RISys-Lab/CLIPReasonLite-42M",
-    repo_type="dataset",
-    local_dir="path/to/s0-rea/s1",
-    allow_patterns="*.parquet",
-)
-snapshot_download(
-    repo_id="RISys-Lab/CLIPReasonPro-16M",
-    repo_type="dataset",
-    local_dir="path/to/s0-rea/s2",
-    allow_patterns="*.parquet",
-)
-```
-
-</details>
-Reasoning supervision:
-
-```bash
-bash scripts/train_rea_direct.sh
-```
+See the [training guide](doc/training.md) for Stage 1, Stage 2 and the baselines.
 
 ## 🧪 Evaluation
 
-### Evaluate a Single Model
+Run the standard benchmarks on one checkpoint:
 
 ```bash
 bash scripts/eval_single.sh RISys-Lab/ReasonCLIP-B32-S1
 ```
 
-Replace the argument with any checkpoint from the [model card](doc/model_card.md). Released checkpoints include their processor files, so no processor argument is required. To override the processor manually, pass it as the second argument.
-Urban1k retrieval is loaded directly from `fesvhtr/Urban1k` on Hugging Face.
-
-This runs the standard evaluation suite for one checkpoint:
-
-- ImageNet zero-shot classification
-- Urban1k retrieval
-- MSCOCO retrieval
-- Flickr30k retrieval
-- WinoGAViL
-- compositional evaluation
-- SugarCrepe++
-
-### Full ReasonCLIP Evaluation Sweep
-
-```bash
-bash scripts/eval_all.sh
-```
-
-This script evaluates every released ReasonCLIP checkpoint listed in `model/models_final.sh`. `eval_all.sh` calls `scripts/eval_single.sh` once for each model. If a model list defines an optional `processors` array, those processor paths are used as overrides.
-
-Use this only when reproducing the full table or benchmarking all released models. For normal use, evaluate a single checkpoint with `scripts/eval_single.sh`.
-
-The full sweep covers the same benchmarks as the single-model evaluation above.
-
-### RCLIP Evaluation
-
-```bash
-bash scripts/eval_RCLIP.sh
-```
-
-RCLIP-Bench is loaded directly from `RISys-Lab/RCLIP-Bench` on Hugging Face by default. The Python entrypoints still accept a local JSONL path via `--data` for compatibility.
-
-This script covers:
-
-- RCLIP commonsense reasoning evaluation
-- RCLIP retrieval evaluation
-
-### Individual Evaluation Entrypoints
-
-```bash
-python eval/eval_zeroshot_imagenet.py --help
-python eval/eval_retrieval.py --help
-python eval/eval_winogavil.py --help
-python eval/eval_sugarcrepe_pp.py --help
-python eval/eval_RCLIP.py --help
-```
-
----
-
-<!-- ## Integration
-
-The repository also includes a `llava_next/` directory for downstream multimodal work. -->
-
-<!-- All evaluations were conducted using [lmms_eval](https://github.com/EvolvingLMMs-Lab/lmms-eval). -->
+See the [evaluation guide](doc/evaluation.md) for RCLIP-Bench and the full results table.
 
 ## 📝 Citation
 
