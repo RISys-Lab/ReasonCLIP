@@ -8,7 +8,6 @@
   <img src="https://img.shields.io/badge/Venue-ECCV%202026-4B5FC1?style=flat-square" alt="Venue: ECCV 2026">
   <a href="https://arxiv.org/abs/2606.26794"><img src="https://img.shields.io/badge/Paper-arXiv-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="Paper: arXiv"></a>
   <a href="https://risys-lab.github.io/ReasonCLIP/"><img src="https://img.shields.io/badge/Project-Page-2E8B57?style=flat-square&logo=googlechrome&logoColor=white" alt="Project: Page"></a>
-  <a href="https://www.sczhang.com/reasonclip/playground/"><img src="https://img.shields.io/badge/Demo-Playground-8A4FBF?style=flat-square" alt="Demo: Playground"></a>
   <a href="https://huggingface.co/collections/RISys-Lab/reasonclip-models"><img src="https://img.shields.io/badge/Models-Hugging%20Face-E08A00?style=flat-square&logo=huggingface&logoColor=white" alt="Models: Hugging Face"></a>
   <a href="https://huggingface.co/collections/RISys-Lab/reasonclip-data"><img src="https://img.shields.io/badge/Datasets-Hugging%20Face-E08A00?style=flat-square&logo=huggingface&logoColor=white" alt="Datasets: Hugging Face"></a>
   <a href="https://huggingface.co/datasets/RISys-Lab/RCLIP-Bench"><img src="https://img.shields.io/badge/Benchmark-Hugging%20Face-E08A00?style=flat-square&logo=huggingface&logoColor=white" alt="Benchmark: Hugging Face"></a>
