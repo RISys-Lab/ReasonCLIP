@@ -452,12 +452,13 @@ figcaption b { color: var(--black); font-weight: 600; }
 .steps li b { font-weight: 500; color: var(--black); }
 .steps li.hl { background: var(--soft); color: var(--black); }
 .steps li.hl::before { color: var(--black); }
-.stage-math { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.stage-math { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
 .eq {
   padding: 14px 16px;
   border-radius: 12px;
   background: var(--soft);
   font-size: 15px;
+  overflow-x: auto;
   transition: color 180ms ease;
 }
 .eq .katex-display { margin: 0; text-align: left; }
@@ -618,6 +619,8 @@ svg.sched .knob { fill: var(--white); stroke: var(--black); stroke-width: 1.5; }
 .control-row > .seg { flex: 0 1 auto; }
 .bench-controls > .seg { min-width: 0; }
 @media (max-width: 719px) {
+  .head-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .head-row .loss { grid-column: 1 / -1; text-align: left; }
   .brand span { display: none; }
   .nav-links .pill:not(.pill-dark) { display: none; }
   .control-row .lbl { width: 100%; }
@@ -650,7 +653,7 @@ svg.sched .knob { fill: var(--white); stroke: var(--black); stroke-width: 1.5; }
 .explorer-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
 
 /* ---------- Tables ---------- */
-.table-wrap { margin: 20px 0; border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
+.table-wrap { margin: 20px 0; overflow-x: auto; border-top: 1px solid var(--black); border-bottom: 1px solid var(--black); }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th, td { padding: 9px 10px; text-align: right; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
