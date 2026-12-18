@@ -1,0 +1,83 @@
+// Numbers from the ReasonCLIP-58M paper (arXiv:2606.26794): full ablation tables in the appendix,
+// the LLaVA-NeXT table, and the ReasonPro-16M category statistics. Each data row is [base, Stage 1, Stage 2].
+window.RESULTS = {
+  categories: [
+    ["S", "Spatial / Geometric", 4766178],
+    ["A", "Attribute / State", 4883348],
+    ["C", "Creature / Action", 2469372],
+    ["T", "Temporal / Phase", 947656],
+    ["P", "Intuitive Physics", 3498135],
+  ],
+  backbones: [
+    {"key": "b32", "label": "CLIP B/32", "base": "CLIP ViT-B/32"},
+    {"key": "l14", "label": "CLIP L/14", "base": "CLIP ViT-L/14"},
+    {"key": "l14_336", "label": "CLIP L/14 @336", "base": "CLIP ViT-L/14 @336"},
+    {"key": "so400m", "label": "SigLIP So400m", "base": "SigLIP So400m"},
+    {"key": "siglip2_so400m", "label": "SigLIP2 So400m", "base": "SigLIP2 So400m"},
+    {"key": "siglip2_giant", "label": "SigLIP2 Giant", "base": "SigLIP2 Giant"},
+  ],
+  tasks: [
+    {"key": "retrieval", "label": "Retrieval", "metrics": ["COCO I→T", "COCO T→I", "Flickr30K I→T", "Flickr30K T→I", "Urban-1K I→T", "Urban-1K T→I"], "note": "Zero-shot image-text retrieval, R@1 (%)."},
+    {"key": "compositional", "label": "Compositional", "metrics": ["WhatsUp", "VALSE", "CREPE", "SugarCrepe", "SugarCrepe++ ITT", "SugarCrepe++ TOT", "Average"], "note": "Compositional reasoning benchmarks (%)."},
+    {"key": "rclip", "label": "RCLIP-Bench", "metrics": ["V1 Visual grounding", "V2 Evidence awareness", "V3 Visual reasoning"], "note": "RCLIP-Bench, average over the five categories in each tier (%)."},
+    {"key": "imagenet", "label": "ImageNet", "metrics": ["ImageNet val", "ImageNet-V2", "ObjectNet", "ImageNet-Sketch"], "note": "Zero-shot classification, top-1 accuracy (%)."},
+  ],
+  data: {
+    b32: {
+      retrieval: [[50.0, 56.2, 52.3], [30.4, 37.9, 37.0], [40.6, 42.4, 41.9], [21.7, 29.2, 27.5], [61.0, 70.4, 59.2], [46.8, 68.6, 60.4]],
+      compositional: [[41.0, 42.4, 51.3], [67.4, 68.7, 72.5], [23.9, 18.1, 24.0], [73.2, 75.0, 75.6], [60.0, 63.4, 61.5], [46.7, 63.2, 61.5], [52.0, 55.1, 57.7]],
+      rclip: [[22.3, 23.6, 23.5], [16.2, 23.1, 16.0], [22.6, 23.8, 22.1]],
+      imagenet: [[63.4, 60.6, 57.8], [55.8, 52.9, 51.0], [44.1, 41.7, 38.6], [42.3, 41.6, 37.7]],
+    },
+    l14: {
+      retrieval: [[56.3, 64.5, 60.1], [36.6, 46.7, 46.2], [48.8, 60.0, 55.6], [28.2, 40.9, 39.0], [68.5, 80.5, 74.3], [55.9, 79.7, 75.5]],
+      compositional: [[40.7, 41.3, 46.0], [68.8, 71.1, 75.9], [20.5, 16.5, 24.8], [73.4, 75.2, 78.2], [60.6, 65.0, 63.1], [44.3, 60.2, 59.5], [51.4, 54.9, 58.0]],
+      rclip: [[22.5, 26.6, 28.6], [17.3, 19.2, 18.3], [24.8, 24.3, 23.1]],
+      imagenet: [[75.6, 73.6, 70.4], [69.9, 67.3, 64.5], [69.0, 67.3, 62.3], [59.6, 59.1, 53.4]],
+    },
+    l14_336: {
+      retrieval: [[58.0, 65.1, 61.3], [37.0, 46.9, 47.1], [51.5, 60.9, 57.2], [31.6, 42.0, 40.8], [73.0, 83.0, 76.5], [57.0, 81.9, 78.3]],
+      compositional: [[41.8, 42.7, 46.3], [68.8, 71.2, 76.3], [20.9, 16.1, 24.8], [74.8, 74.4, 78.1], [60.6, 65.2, 63.8], [44.1, 60.0, 59.4], [51.8, 54.9, 58.1]],
+      rclip: [[22.9, 27.2, 29.5], [17.7, 19.3, 18.0], [25.0, 25.4, 23.6]],
+      imagenet: [[76.6, 74.3, 70.8], [71.0, 68.3, 65.2], [72.0, 69.1, 64.0], [61.0, 60.0, 53.7]],
+    },
+    so400m: {
+      retrieval: [[72.6, 73.6, 73.7], [54.3, 56.5, 57.3], [69.9, 69.3, 73.3], [51.3, 52.3, 53.9], [74.5, 77.5, 78.6], [73.4, 82.3, 80.6]],
+      compositional: [[47.6, 48.2, 49.7], [72.0, 77.5, 76.3], [18.0, 23.7, 20.1], [83.0, 86.9, 84.1], [67.9, 74.0, 73.1], [51.2, 75.6, 72.9], [56.6, 64.3, 62.7]],
+      rclip: [[24.4, 30.8, 30.7], [22.2, 25.8, 24.1], [21.8, 26.0, 22.8]],
+      imagenet: [[83.1, 80.8, 79.6], [77.3, 74.8, 73.9], [77.0, 74.6, 68.9], [74.7, 73.5, 71.1]],
+    },
+    siglip2_so400m: {
+      retrieval: [[71.2, 72.8, 73.3], [55.7, 58.2, 59.0], [69.4, 69.6, 73.8], [52.5, 53.6, 54.8], [64.1, 75.0, 73.9], [65.0, 75.5, 75.5]],
+      compositional: [[44.4, 44.9, 44.6], [70.8, 76.2, 76.8], [17.0, 21.3, 21.7], [82.1, 75.6, 76.0], [67.5, 65.6, 65.8], [49.2, 73.0, 70.7], [55.2, 59.4, 59.3]],
+      rclip: [[15.9, 16.9, 17.3], [24.3, 26.2, 24.5], [21.7, 24.4, 20.9]],
+      imagenet: [[83.2, 82.3, 81.1], [77.7, 76.6, 75.4], [80.2, 79.1, 77.3], [75.7, 74.3, 72.6]],
+    },
+    siglip2_giant: {
+      retrieval: [[72.4, 72.0, 73.7], [56.5, 59.3, 60.1], [69.0, 71.4, 75.3], [53.0, 55.5, 56.7], [58.6, 72.2, 71.0], [58.2, 77.9, 75.5]],
+      compositional: [[46.9, 45.6, 45.3], [71.4, 76.2, 77.9], [16.5, 21.2, 20.5], [83.0, 78.2, 76.8], [67.4, 68.4, 67.0], [48.8, 72.7, 66.9], [55.7, 60.4, 59.1]],
+      rclip: [[15.6, 17.4, 16.8], [23.5, 25.4, 23.6], [22.2, 23.6, 21.5]],
+      imagenet: [[84.4, 82.9, 80.0], [79.2, 77.5, 74.4], [82.6, 80.8, 76.2], [77.0, 75.8, 71.2]],
+    },
+  },
+  mllm: [
+    ["AI2D", 58.1, 58.6],
+    ["ChartQA", 26.8, 28.0],
+    ["ScienceQA", 73.1, 73.0],
+    ["RealWorldQA", 49.4, 49.5],
+    ["VisuLogic", 25.7, 25.7],
+    ["OKVQA", 34.0, 35.8],
+    ["GQA", 52.8, 53.4],
+    ["MME", 1296.1, 1301.8],
+    ["MMStar", 39.7, 39.9],
+    ["MMVP", 58.7, 62.3],
+  ],
+  zoo: [
+    {"label": "CLIP ViT-B/32", "base": "openai/clip-vit-base-patch32", "s1": "ReasonCLIP-B32-S1", "s2": "ReasonCLIP-B32-S2", "extra": "ReasonCLIP-B32-READ", "rea": "ReasonCLIP-B32-S0-Rea", "des": "ReasonCLIP-B32-S0-Des"},
+    {"label": "CLIP ViT-L/14 @224", "base": "openai/clip-vit-large-patch14", "s1": "ReasonCLIP-L14-224-S1", "s2": "ReasonCLIP-L14-224-S2", "rea": "ReasonCLIP-L14-224-S0-Rea", "des": "ReasonCLIP-L14-224-S0-Des"},
+    {"label": "CLIP ViT-L/14 @336", "base": "openai/clip-vit-large-patch14-336", "s1": "ReasonCLIP-L14-336-S1", "s2": "ReasonCLIP-L14-336-S2", "rea": "ReasonCLIP-L14-336-S0-Rea", "des": "ReasonCLIP-L14-336-S0-Des"},
+    {"label": "SigLIP So400m @384", "base": "google/siglip-so400m-patch14-384", "s1": "ReasonSigLIP-So14-384-S1", "s2": "ReasonSigLIP-So14-384-S2", "rea": "ReasonSigLIP-So14-384-S0-Rea", "des": "ReasonSigLIP-So14-384-S0-Des"},
+    {"label": "SigLIP2 So400m @384", "base": "google/siglip2-so400m-patch14-384", "s1": "ReasonSigLIP2-So14-384-S1", "s2": "ReasonSigLIP2-So14-384-S2", "rea": "ReasonSigLIP2-So14-384-S0-Rea", "des": "ReasonSigLIP2-So14-384-S0-Des"},
+    {"label": "SigLIP2 Giant @384", "base": "google/siglip2-giant-opt-patch16-384", "s1": "ReasonSigLIP2-go16-384-S1", "s2": "ReasonSigLIP2-go16-384-S2", "rea": "ReasonSigLIP2-go16-384-S0-Rea", "des": "ReasonSigLIP2-go16-384-S0-Des"},
+  ],
+};
