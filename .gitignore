@@ -181,6 +181,7 @@ cython_debug/
 wandb/
 weights/
 data/
+!website/data/
 outputs/
 eval/results/
 eval/results_clip/
